@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Productivity Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <a href="#" class="brand">
+                <span class="brand-icon">✓</span>
+                TaskFlow
+            </a>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-filter="all">
+                    <span>▦</span> All Tasks
+                    <span class="nav-count" id="all-count">0</span>
+                </button>
+
+                <button class="nav-item" data-filter="active">
+                    <span>◷</span> In Progress
+                    <span class="nav-count" id="active-count">0</span>
+                </button>
+
+                <button class="nav-item" data-filter="completed">
+                    <span>✓</span> Completed
+                    <span class="nav-count" id="completed-count">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-tip">
+                    <span class="tip-icon">✦</span>
+                    <h3>Stay focused!</h3>
+                    <p>Small steps every day lead to big achievements.</p>
+                </div>
+
+                <p class="sidebar-credit">Made with care · 2026</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div>
+                    <p class="welcome-text">YOUR PRODUCTIVITY SPACE</p>
+                    <h1>My Dashboard</h1>
+                </div>
+
+                <div class="today-date" id="today-date"></div>
+
+            </header>
+
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <p>Total Tasks</p>
+                    <h2 id="total-tasks">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Pending Tasks</p>
+                    <h2 id="pending-tasks">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Completed Tasks</p>
+                    <h2 id="done-tasks">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">↗</div>
+                    <p>Productivity</p>
+                    <h2 id="productivity">0%</h2>
+                </article>
+
+            </section>
+
+
+            <!-- Progress Section -->
+            <section class="progress-card">
+
+                <div class="progress-heading">
+                    <div>
+                        <h3>Daily Progress</h3>
+                        <p>Keep moving towards your goals.</p>
+                    </div>
+
+                    <strong id="progress-label">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+            </section>
+
+
+            <!-- Task Management -->
+            <section class="task-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Organize your work and get things done.</p>
+                    </div>
+                </div>
+
+
+                <!-- Add Task Form -->
+                <form id="task-form" class="task-form">
+
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="task-input"
+                            placeholder="What needs to be done?"
+                            maxlength="120"
+                            required
+                        >
+                    </div>
+
+                    <select id="task-priority" aria-label="Task priority">
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="low">Low</option>
+                    </select>
+
+                    <input
+                        type="date"
+                        id="task-date"
+                        aria-label="Task deadline"
+                    >
+
+                    <button type="submit" id="submit-btn">
+                        + Add Task
+                    </button>
+
+                </form>
+
+
+                <!-- Search and Filters -->
+                <div class="task-toolbar">
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="⌕ Search tasks..."
+                    >
+
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">
+                            All
+                        </button>
+
+                        <button class="filter-btn" data-filter="active">
+                            Active
+                        </button>
+
+                        <button class="filter-btn" data-filter="completed">
+                            Completed
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- Task List -->
+                <div class="task-list-header">
+                    <h3>Task List</h3>
+
+                    <button id="clear-completed" class="clear-btn">
+                        Clear completed
+                    </button>
+                </div>
+
+                <ul id="task-list" class="task-list"></ul>
+
+                <p id="empty-message" class="empty-message">
+                    No tasks here. Add a task to get started!
+                </p>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>TaskFlow © 2026 | Make every day productive.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
